@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Create Account</title>
+<style>
+body{
+    background: radial-gradient(circle, #000000, #0a0a0a);
+    display:flex;justify-content:center;align-items:center;
+    height:100vh;font-family:tahoma;color:gold;
+}
+.login-box{
+    background:#111;border:1px solid gold;
+    padding:40px;width:340px;
+    border-radius:15px;box-shadow:0 0 20px goldenrod;text-align:center;
+}
+input{
+    width:90%;padding:12px;margin:10px 0;
+    background:#000;border:1px solid gold;
+    border-radius:8px;color:gold;
+}
+.btn{
+    width:100%;padding:12px;
+    background:linear-gradient(to right,#b8860b,gold,#b8860b);
+    border:none;border-radius:30px;font-weight:bold;
+    cursor:pointer;margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+<h2>Create Account</h2>
+
+<form id="createForm">
+<input type="email" id="email" placeholder="Email" required>
+<input type="email" id="emailConfirm" placeholder="Confirm Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<input type="password" id="passwordConfirm" placeholder="Confirm Password" required>
+<button type="submit" class="btn">CREATE</button>
+</form>
+
+</div>
+
+<script>
+document.getElementById("createForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const emailConfirm = document.getElementById("emailConfirm").value;
+    const password = document.getElementById("password").value;
+    const passwordConfirm = document.getElementById("passwordConfirm").value;
+
+    if(email !== emailConfirm){
+        alert("❌ الإيميلان غير متطابقين");
+        return;
+    }
+
+    if(password !== passwordConfirm){
+        alert("❌ كلمتا المرور غير متطابقتين");
+        return;
+    }
+
+    // حفظ البيانات في localStorage
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", password);
+
+    alert("✅ تم إنشاء الحساب بنجاح!");
+    window.location.href = "cfcfg.html"; // العودة لتسجيل الدخول
+});
+</script>
+
+</body>
+</html>

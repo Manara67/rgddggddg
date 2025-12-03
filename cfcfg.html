@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Wolf Login</title>
+<style>
+body{
+    background: radial-gradient(circle, #000000, #0a0a0a);
+    display:flex;justify-content:center;align-items:center;
+    height:100vh;font-family:tahoma;color:gold;
+}
+.login-box{
+    background:#111;border:1px solid gold;
+    padding:40px;width:340px;
+    border-radius:15px;box-shadow:0 0 20px goldenrod;text-align:center;
+}
+input{
+    width:90%;padding:12px;margin:10px 0;
+    background:#000;border:1px solid gold;
+    border-radius:8px;color:gold;
+}
+.btn{
+    width:100%;padding:12px;
+    background:linear-gradient(to right,#b8860b,gold,#b8860b);
+    border:none;border-radius:30px;font-weight:bold;
+    cursor:pointer;margin-top:15px;
+}
+.create-link{
+    display:block;margin-top:15px;
+    color:gold;text-decoration:none;font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+<h2>WOLF LOGIN</h2>
+
+<form id="loginForm">
+<input type="email" id="loginEmail" placeholder="Email" required>
+<input type="password" id="loginPassword" placeholder="Password" required>
+<button type="submit" class="btn">LOGIN</button>
+</form>
+
+<a class="create-link" href="create.html">CREATE ACCOUNT</a>
+</div>
+
+<script>
+// استرجاع بيانات التسجيل من localStorage
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const storedEmail = localStorage.getItem("email");
+    const storedPassword = localStorage.getItem("password");
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    if(email === storedEmail && password === storedPassword){
+        window.location.href = "welcome.html";
+    } else {
+        alert("❌ إيميل أو كلمة مرور خاطئة");
+    }
+});
+</script>
+
+</body>
+</html>
